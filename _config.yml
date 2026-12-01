@@ -1,0 +1,45 @@
+title: "Puyuan Zhang"
+author: "Puyuan Zhang"
+author_zh: "张圃源"
+position: "M.S. student, Institute of Robotics"
+affiliation: "Shanghai Jiao Tong University"
+email: "pyzhang1@sjtu.edu.cn"
+description: "Puyuan Zhang, M.S. student at the Institute of Robotics, Shanghai Jiao Tong University. Spatial intelligence for robots: 3D scene representations, active perception, and embodied interaction."
+keywords: "Puyuan Zhang, robotics, spatial intelligence, 3D scene representation, Gaussian splatting, active perception, embodied interaction, Shanghai Jiao Tong University"
+lang: en
+tagline: "Robotics, Shanghai Jiao Tong University"
+
+url: "https://patrick1159.github.io"
+baseurl: ""
+
+# Links (leave empty to hide)
+github_link: "https://github.com/patrick1159"
+scholar_link: "https://scholar.google.com/citations?user=Hu749O0AAAAJ&hl=en"
+cv_link: ""
+
+favicon: "/assets/img/favicon.svg"
+favicon_dark: "/assets/img/favicon-dark.svg"
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: en
+      published: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge

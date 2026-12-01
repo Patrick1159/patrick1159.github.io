@@ -1,0 +1,60 @@
+# Papers and projects shown on the homepage, newest first.
+#
+# Fields
+#   id        anchor used by the research-interest cards (#id)
+#   title     full title
+#   authors   list; the entry equal to site.author is set in bold
+#   venue     shown in italics under the authors
+#   tldr      one or two sentences
+#   media     one of:
+#               video:   { video: assets/media/x.mp4, poster: assets/media/x.jpg, alt: "..." }
+#               image:   { image: assets/img/x.jpg, alt: "..." }
+#               include: { include: some-file.html }   (file in _includes/)
+#   link      optional; makes the title and the media clickable
+#   links     optional list of { label, url, icon } shown as buttons; icon is one of globe, arx, file, gh
+#             entries without a url are skipped, so a link can be filled in later
+
+- id: gard
+  title: "GARD-GS: Geometry-Guided Anchor-Regularized Distillation from Point Clouds to Gaussian Splatting"
+  authors: [Puyuan Zhang, Jianming Huang, Wenkai Ye, Wei Dong]
+  venue: arXiv preprint, 2026
+  tldr: >-
+    GARD-GS turns a dense laser scan into a Gaussian splatting model with no per-scene training, simplifies
+    it to 1% of the Gaussians, and keeps the measured geometry: 4.5× lower depth error than CityGaussianV2
+    on MatrixCity with 5.8× fewer Gaussians.
+  link: https://patrick1159.github.io/gardGS-page/
+  media:
+    video: assets/media/gard-gs.mp4
+    poster: assets/media/gard-gs.jpg
+    alt: GARD-GS renderings of a university campus from aerial views, cross-fading between viewpoints
+  links:
+    - { label: Project, url: "https://patrick1159.github.io/gardGS-page/", icon: globe }
+    - { label: arXiv, url: "https://arxiv.org/abs/2608.05704", icon: arx }
+    - { label: PDF, url: "https://arxiv.org/pdf/2608.05704", icon: file }
+
+- id: scot
+  title: "SCOT: State-Consistent Obstacle Tracking for Predictive Robot Navigation"
+  authors: [Puyuan Zhang, Xian Huang, Wei Dong]
+  venue: arXiv preprint, December 2026
+  tldr: >-
+    When people cross behind each other, RGB-D trackers often swap identities, and those errors leak into
+    the velocities a predictive planner relies on. SCOT keeps obstacle states consistent through occlusion
+    and cuts 1-s prediction error by 30% against a state-of-the-art tracker.
+  media:
+    include: scot-schematic.html
+  links:
+    - { label: arXiv, url: "", icon: arx }
+
+- id: ap
+  title: "When a Push Fails, Look and Probe: Uncovering Hidden Constraints in Mobile Non-Prehensile Manipulation"
+  authors: [Puyuan Zhang, Wei Dong]
+  venue: Research project, CIUS Lab, 2026
+  tldr: >-
+    Whether an object can be pushed depends on its intrinsic physical properties, surrounding constraints,
+    and the point of contact. We study how a mobile manipulator can respond to unexpected outcomes during
+    pushing by actively changing its viewpoint and interacting with the environment to uncover hidden
+    physical constraints and adapt its subsequent actions.
+  media:
+    video: assets/media/push.mp4
+    poster: assets/media/push.jpg
+    alt: "Top-down simulation view: a mobile manipulator pushes a blue box past a brown box into the green goal"

@@ -1,0 +1,50 @@
+<svg class="scot-svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Top-down schematic: a robot's depth camera views two pedestrians whose paths cross in the blind zone behind a pillar; each keeps its colour, its identity, through the occlusion, and dashed arrows with uncertainty ellipses show their predicted motion">
+<style>
+.scot-svg{--s-a:var(--accent,#1b66bb);--s-b:#d9822b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scot-svg{--s-b:#f0a45e}}
+:root[data-theme="dark"] .scot-svg{--s-b:#f0a45e}
+.scot-svg .s-bg{fill:var(--tint)}
+.scot-svg .s-fov{fill:var(--s-a);fill-opacity:.12}
+.scot-svg .s-fe{fill:none;stroke:var(--s-a);stroke-opacity:.35;stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round}
+.scot-svg .s-pil{fill:var(--ink-2)}
+.scot-svg .s-bot{fill:var(--card);stroke:var(--ink);stroke-width:3}
+.scot-svg .s-ink{fill:var(--ink)}
+.scot-svg .s-t{fill:none;stroke-width:5;stroke-linecap:round}
+.scot-svg .s-o{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:0 9}
+.scot-svg .s-p{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:7 6}
+.scot-svg .s-e{fill-opacity:.18;stroke-width:2.5;stroke-dasharray:4 4}
+.scot-svg .s-g{opacity:.4;stroke:none}
+.scot-svg .s-n{stroke:var(--card);stroke-width:3}
+.scot-svg .s-A{stroke:var(--s-a)}.scot-svg .s-A .s-f{fill:var(--s-a)}
+.scot-svg .s-B{stroke:var(--s-b)}.scot-svg .s-B .s-f{fill:var(--s-b)}
+</style>
+<defs>
+<path id="scot-sh" d="M91 87L340 34V166L91 113Z"/>
+<mask id="scot-vis" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="200"><rect width="320" height="200" fill="#fff"/><use href="#scot-sh" fill="#000"/></mask>
+<mask id="scot-hid" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="200"><use href="#scot-sh" fill="#fff"/></mask>
+</defs>
+<rect class="s-bg" width="320" height="200"/>
+<path class="s-fov" mask="url(#scot-vis)" d="M30 100L340 -125V325Z"/>
+<path class="s-fe" d="M30 100L168 0M30 100L168 200"/>
+<rect class="s-pil" x="91" y="87" width="26" height="26" rx="4"/>
+<g class="s-A">
+<path class="s-t" mask="url(#scot-vis)" d="M134 34Q190 98 236 150"/>
+<path class="s-o" mask="url(#scot-hid)" d="M134 34Q190 98 236 150"/>
+<path class="s-p" d="M244 159L254 171"/>
+<ellipse class="s-e s-f" cx="259" cy="177" rx="15" ry="10" transform="rotate(48 259 177)"/>
+<circle class="s-f s-g" cx="134" cy="34" r="8"/>
+<circle class="s-f s-n" cx="236" cy="150" r="10"/>
+</g>
+<g class="s-B">
+<path class="s-t" mask="url(#scot-vis)" d="M246 34Q190 98 144 150"/>
+<path class="s-o" mask="url(#scot-hid)" d="M246 34Q190 98 144 150"/>
+<path class="s-p" d="M136 159L126 171"/>
+<ellipse class="s-e s-f" cx="121" cy="177" rx="15" ry="10" transform="rotate(-48 121 177)"/>
+<circle class="s-f s-g" cx="246" cy="34" r="8"/>
+<circle class="s-f s-n" cx="144" cy="150" r="10"/>
+</g>
+<rect class="s-ink" x="19" y="82" width="20" height="6" rx="2"/>
+<rect class="s-ink" x="19" y="112" width="20" height="6" rx="2"/>
+<circle class="s-bot" cx="30" cy="100" r="14"/>
+<rect class="s-ink" x="38" y="94" width="8" height="12" rx="2"/>
+</svg>

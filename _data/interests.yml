@@ -1,0 +1,25 @@
+# The three cards under "Research interests". `work` is the id of an entry in publications.yml.
+
+- label: 3D Representation
+  title: Representing the physical world
+  text: >-
+    Developing compact and geometrically faithful 3D scene representations that support spatial reasoning,
+    simulation, and robot learning.
+  work: gard
+  work_label: GARD-GS
+
+- label: Active Perception
+  title: Perceiving beyond what is visible
+  text: >-
+    Exploring how robots can actively acquire, maintain, and predict spatial knowledge in dynamic and
+    partially observable environments to inform decision-making.
+  work: scot
+  work_label: SCOT
+
+- label: Embodied Interaction
+  title: Understanding through interaction
+  text: >-
+    Exploring how robots can discover physical properties and constraints beyond visual observations
+    through interaction, and leverage this knowledge to guide subsequent actions.
+  work: ap
+  work_label: When a Push Fails

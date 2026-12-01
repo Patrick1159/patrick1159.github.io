@@ -1,0 +1,68 @@
+---
+layout: default
+---
+<div class="col">
+  <header class="intro">
+    <figure class="portrait"><img src="{{ '/assets/img/portrait.jpg' | relative_url }}" alt="{{ site.author }} in SJTU graduation gown on the Bund at night, giving a thumbs-up" width="600" height="900"></figure>
+    <div class="head">
+      <h1>{{ site.author }}<span class="zh" lang="zh-CN">{{ site.author_zh }}</span></h1>
+      <p class="role">
+        <span><svg class="i"><use href="#i-cap"/></svg>{{ site.position }}</span>
+        <span><svg class="i"><use href="#i-pin"/></svg>{{ site.affiliation }}</span>
+      </p>
+    </div>
+    <div class="body">
+      <p>I am an M.S. student at the Institute of Robotics, Shanghai Jiao Tong University (SJTU), advised by Prof. <a href="https://scholar.google.com/citations?user=hbaEVRMAAAAJ&amp;hl=en">Wei Dong</a>. I received my B.Eng. in Mechanical Engineering from SJTU. Previously, I was a research intern at Jishu Technology Co., Ltd. in China.</p>
+      <p>I am interested in building spatially intelligent robots that can perceive, understand, and interact with the physical world. My research explores how robots can acquire and reason about spatial knowledge through 3D scene representations, active perception, and embodied interaction, and how this knowledge can inform their decisions and actions in complex environments.</p>
+      <nav class="links" aria-label="Contact and profiles">
+        <a href="mailto:{{ site.email }}"><svg class="i"><use href="#i-mail"/></svg>Email</a>
+        {% if site.scholar_link and site.scholar_link != '' %}<a href="{{ site.scholar_link }}"><svg class="i"><use href="#i-cap"/></svg>Scholar</a>{% endif %}
+        <a href="{{ site.github_link }}"><svg class="i fill"><use href="#i-gh"/></svg>GitHub</a>
+        {% if site.cv_link and site.cv_link != '' %}<a href="{{ site.cv_link }}"><svg class="i"><use href="#i-file"/></svg>CV</a>{% endif %}
+        <a href="{{ '/blog/' | relative_url }}"><svg class="i"><use href="#i-pen"/></svg>Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="interests-h">
+    <div class="sec-head"><h2 id="interests-h">Research interests</h2></div>
+    <div class="dirs">
+      {% for it in site.data.interests %}
+      <article class="dir">
+        <span class="d-label">{{ it.label }}</span>
+        <h3 class="d-title">{{ it.title }}</h3>
+        <p class="d-text">{{ it.text }}</p>
+        <p class="d-work"><a href="#{{ it.work }}"><svg aria-hidden="true" viewBox="0 0 44 14"><use href="#i-arrow"/></svg>{{ it.work_label }}</a></p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="work-h">
+    <div class="sec-head"><h2 id="work-h">Papers &amp; Projects</h2></div>
+    <div class="works">
+      {% for p in site.data.publications %}
+      <article class="work" id="{{ p.id }}">
+        {% if p.link %}<a class="media" href="{{ p.link }}" aria-label="Open the {{ p.title | split: ':' | first }} page">{% else %}<div class="media">{% endif %}
+          {% if p.media.video %}<video src="{{ p.media.video | relative_url }}" poster="{{ p.media.poster | relative_url }}" loop muted playsinline preload="none" aria-label="{{ p.media.alt }}"></video>
+          {% elsif p.media.image %}<img src="{{ p.media.image | relative_url }}" alt="{{ p.media.alt }}" loading="lazy">
+          {% elsif p.media.include %}{% include {{ p.media.include }} %}{% endif %}
+        {% if p.link %}</a>{% else %}</div>{% endif %}
+        <div class="copy">
+          <h3>{% if p.link %}<a href="{{ p.link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+          <p class="authors">{% for a in p.authors %}{% if a == site.author %}<b>{{ a }}</b>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+          <p class="venue">{{ p.venue }}</p>
+          <p class="tldr">{{ p.tldr }}</p>
+          {% assign live = p.links | where_exp: "l", "l.url != ''" %}
+          {% if live and live.size > 0 %}
+          <div class="pills">
+            {% for l in live %}<a class="pill" href="{{ l.url }}"><svg class="i"><use href="#i-{{ l.icon | default: 'file' }}"/></svg>{{ l.label }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
